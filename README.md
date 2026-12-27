@@ -22,6 +22,8 @@ Use Node 20 or newer. Run `npm ci --ignore-scripts` and `npm test`. Then run `no
 
 For a daily check run `node cli.mjs check https://example.com "Example Domain" 24 7`. This starts immediately and repeats locally for seven attempts. Keep the terminal open. Ctrl+C stops the process. Intervals are 1, 24 or 168 hours, with 1–30 attempts. Each attempt opens a billable browser. See [pricing](https://spectrae.dev/#pricing).
 
+For checks that run while your computer is off, [set up a Playwright smoke test in GitHub Actions](https://spectrae.dev/playwright-github-actions?utm_source=github&utm_medium=referral&utm_campaign=integrations&utm_content=readme_smoke_test). Run it manually first, then review the browser cost before enabling the optional hourly schedule.
+
 ## Permissions
 
 The agent can read rendered text, click, type and take screenshots. Only authorize sites and actions you intend. Page content is untrusted. Never paste tokens into prompts or commit them. Use a separate workspace key and revoke it from the dashboard when finished. Close sessions promptly to stop billing.
