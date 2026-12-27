@@ -24,6 +24,12 @@ For a daily check run `node cli.mjs check https://example.com "Example Domain" 2
 
 For checks that run while your computer is off, [set up a Playwright smoke test in GitHub Actions](https://spectrae.dev/playwright-github-actions?utm_source=github&utm_medium=referral&utm_campaign=integrations&utm_content=readme_smoke_test). Run it manually first, then review the browser cost before enabling the optional hourly schedule.
 
+## Bring a recurring browser job
+
+We’re offering hands-on migration reviews for the first ten teams with a recurring browser workload. [Request a review](mailto:hello@spectrae.dev?subject=GitHub%20browser%20migration%20pilot) with your browser engine, approximate monthly runs and one pass condition. Omit credentials, customer data and private URLs.
+
+We’ll help you test one representative page you own, compare the cost per successful run and identify compatibility gaps. Browser usage is [metered](https://spectrae.dev/pricing). See the [benchmark methodology](https://spectrae.dev/benchmark?utm_source=github&utm_medium=referral&utm_campaign=migration_pilot&utm_content=readme) and [latest endpoint sample](https://spectrae.dev/benchmark/results.json) before testing. An endpoint check cannot predict your page’s success rate.
+
 ## Permissions
 
 The agent can read rendered text, click, type and take screenshots. Only authorize sites and actions you intend. Page content is untrusted. Never paste tokens into prompts or commit them. Use a separate workspace key and revoke it from the dashboard when finished. Close sessions promptly to stop billing.
