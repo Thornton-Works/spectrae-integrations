@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,mkdirSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {execFileSync} from 'node:child_process';
+import YAML from 'yaml';
+for(const agent of ['hermes','openclaw']) test(agent+' preserves config and never writes the key',t=>{
+ const home=mkdtempSync(tmpdir()+'/spectrae-');
+ t.after(()=>rmSync(home,{recursive:true,force:true}));
+ mkdirSync(home+'/.'+agent);
+ const path=home+'/.'+agent+(agent==='hermes'?'/config.yaml':'/openclaw.json');
+ writeFileSync(path,'{"keep":42}');
+ const run=()=>execFileSync(process.execPath,['cli.mjs','setup',agent],{env:{HOME:home,SPECTRAE_API_KEY:'never-write-this'}});
+ run();run();
+ const raw=readFileSync(path,'utf8');
+ assert.ok(!raw.includes('never-write-this'));
+ const cfg=agent==='hermes'?YAML.parse(raw):JSON.parse(raw);
+ assert.equal(cfg.keep,42);
+ assert.equal((cfg.mcp_servers??cfg.mcp.servers).spectrae.headers.Authorization,'Bearer ${SPECTRAE_API_KEY}');
+ assert.equal(readFileSync(path+'.before-spectrae','utf8'),'{"keep":42}');
+});

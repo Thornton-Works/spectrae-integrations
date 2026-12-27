@@ -1,0 +1,28 @@
+{
+  "name": "@spectrae/cli",
+  "version": "1.0.0",
+  "type": "module",
+  "bin": {
+    "spectrae-agent": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "json5": "2.2.3",
+    "playwright-core": "1.58.2",
+    "yaml": "2.8.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thornton-Works/spectrae-integrations.git"
+  },
+  "description": "Configure Spectrae MCP for Hermes or OpenClaw and run bounded browser checks",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test.mjs"
+  }
+}
