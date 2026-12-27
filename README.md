@@ -1,6 +1,16 @@
 # Spectrae browser integrations
 
-Start at [the MCP setup wizard](https://spectrae.dev/workflows). Copy the block for your agent into its configuration, set SPECTRAE_API_KEY in the agent environment and restart it. Use the connection check on [API keys](https://spectrae.dev/dashboard/keys). Discovery opens no browser.
+Start at [the MCP setup wizard](https://spectrae.dev/workflows?utm_source=github&utm_medium=referral&utm_campaign=integrations&utm_content=readme). Copy the block for your agent into its configuration, set SPECTRAE_API_KEY in the agent environment and restart it. Use the connection check on [API keys](https://spectrae.dev/dashboard/keys). Discovery opens no browser.
+
+## Verify your first browser session
+
+Paste this into your connected agent.
+
+> Use Spectrae to open https://example.com/. Read the first heading, then close the browser even if the check fails. Report the heading and whether the browser closed.
+
+Expect **Example Domain**. Verify the session duration in [Sessions](https://spectrae.dev/dashboard/sessions). Browser time is [metered](https://spectrae.dev/pricing). If discovery works but the browser does not open, check your workspace balance and whether another session is still running.
+
+For a useful second check, replace the URL with your own signup page and ask the agent to confirm the email field is visible without entering data or submitting the form.
 
 ## Optional skill
 
