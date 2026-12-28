@@ -44,8 +44,18 @@ function install(agent) {
 
 async function check(target, expected, hours='24', runs='1') {
   const url = new URL(target);
-  if(url.protocol !== 'https:' || url.username || url.password || !expected || !process.env.SPECTRAE_API_KEY) throw Error('Supply an HTTPS URL, expected text and SPECTRAE_API_KEY');
+  if(url.protocol !== 'https:' || url.username || url.password || !expected) throw Error('Supply an HTTPS URL and expected text');
   if(!['1','24','168'].includes(hours) || !/^(?:[1-9]|[12]\d|30)$/.test(runs)) throw Error('Use 1, 24 or 168 hours and 1–30 runs');
+  if (!process.env.SPECTRAE_API_KEY?.trim()) {
+    console.error([
+      'Missing SPECTRAE_API_KEY. No browser opened.',
+      'New to Spectrae? Create a workspace: https://spectrae.dev/register?utm_source=github&utm_medium=cli&utm_campaign=first_check&utm_content=missing_key',
+      'Already registered? Create a key: https://spectrae.dev/dashboard/keys',
+      'Set SPECTRAE_API_KEY in your environment and retry. Each browser run is metered: https://spectrae.dev/pricing',
+    ].join('\n'));
+    process.exitCode = 1;
+    return;
+  }
   for(let i=0;i<Number(runs);i++) {
     if(i) await delay(Number(hours)*3600000);
     const start = Date.now();
