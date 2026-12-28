@@ -26,6 +26,9 @@ For checks that run while your computer is off, [set up a Playwright smoke test 
 
 ## Bring a recurring browser job
 
+- [Compare your invoice and time a Playwright connection](https://spectrae.dev/migrate?utm_source=github&utm_medium=referral&utm_campaign=migration_pilot&utm_content=calculator). Use the same workload and runner for both providers.
+- [Connect an n8n AI Agent](https://spectrae.dev/integrations/n8n?utm_source=github&utm_medium=referral&utm_campaign=migration_pilot&utm_content=n8n) or [download the inactive tool node](https://spectrae.dev/spectrae-n8n.json?utm_source=github&utm_medium=referral&utm_campaign=migration_pilot&utm_content=node_json). Add your key in n8n credentials and test manually before scheduling.
+
 We’re offering hands-on migration reviews for the first ten teams with a recurring browser workload. [Request a review](mailto:hello@spectrae.dev?subject=GitHub%20browser%20migration%20pilot) with your browser engine, approximate monthly runs and one pass condition. Omit credentials, customer data and private URLs.
 
 We’ll help you test one representative page you own, compare the cost per successful run and identify compatibility gaps. Browser usage is [metered](https://spectrae.dev/pricing). See the [benchmark methodology](https://spectrae.dev/benchmark?utm_source=github&utm_medium=referral&utm_campaign=migration_pilot&utm_content=readme) and [latest endpoint sample](https://spectrae.dev/benchmark/results.json) before testing. An endpoint check cannot predict your page’s success rate.
