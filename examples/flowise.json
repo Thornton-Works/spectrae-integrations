@@ -1,0 +1,4 @@
+{
+  "url": "https://browser.spectrae.dev/mcp",
+  "headers": { "Authorization": "Bearer {{$vars.SPECTRAE_API_KEY}}" }
+}

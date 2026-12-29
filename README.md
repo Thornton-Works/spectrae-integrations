@@ -1,5 +1,7 @@
 # Spectrae browser integrations
 
+[Choose a tested client example](examples/README.md) for n8n, CrewAI, Dify, Flowise, Pipedream, AI SDK or LangChain.
+
 Start at [the MCP setup wizard](https://spectrae.dev/workflows?utm_source=github&utm_medium=referral&utm_campaign=integrations&utm_content=readme). Copy the block for your agent into its configuration, set SPECTRAE_API_KEY in the agent environment and restart it. Use the connection check on [API keys](https://spectrae.dev/dashboard/keys). Discovery opens no browser.
 
 ## Verify your first browser session

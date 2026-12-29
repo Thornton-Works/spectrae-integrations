@@ -1,0 +1,6 @@
+{
+  "name": "Spectrae",
+  "identifier": "spectrae",
+  "url": "https://browser.spectrae.dev/mcp",
+  "headers": { "Authorization": "Bearer YOUR_KEY" }
+}

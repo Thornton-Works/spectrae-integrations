@@ -1,0 +1,20 @@
+{
+  "name": "Spectrae browser tools — attach to an AI Agent",
+  "active": false,
+  "nodes": [{
+    "name": "Spectrae",
+    "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+    "typeVersion": 1.2,
+    "position": [480, 380],
+    "parameters": {
+      "endpointUrl": "https://browser.spectrae.dev/mcp",
+      "serverTransport": "httpStreamable",
+      "authentication": "bearerAuth",
+      "include": "selected",
+      "includeTools": ["open_page", "read_page", "close"],
+      "options": {}
+    }
+  }],
+  "connections": {},
+  "settings": {}
+}

@@ -30,3 +30,38 @@ test('missing key gives signup and dashboard paths without echoing input', () =>
   assert.match(result.stderr, /dashboard\/keys/);
   assert.doesNotMatch(result.stderr, /private-target|private-text|cli.mjs:/);
 });
+
+test('n8n starter is inactive and limits tools, with no embedded credentials',()=>{
+  const workflow=JSON.parse(readFileSync('examples/n8n.json'));
+  assert.equal(workflow.active,false);
+  assert.equal(workflow.nodes.length,1);
+  const [node]=workflow.nodes;
+  assert.equal(node.credentials,undefined);
+  assert.equal(node.parameters.endpointUrl,'https://browser.spectrae.dev/mcp');
+  assert.equal(node.parameters.authentication,'bearerAuth');
+  assert.deepEqual(node.parameters.includeTools,['open_page','read_page','close']);
+});
+
+for(const [name,placeholder] of [['dify','YOUR_KEY'],['flowise','{{$vars.SPECTRAE_API_KEY}}']]) {
+  test(name+' example resolves a bearer header and discovers tools on loopback',async t=>{
+    const {createServer}=await import('node:http');
+    const config=JSON.parse(readFileSync('examples/'+name+'.json','utf8').replace(placeholder,'dummy'));
+    assert.equal(config.url,'https://browser.spectrae.dev/mcp');
+    const server=createServer(async (req,res)=>{
+      if(req.headers.authorization!=='Bearer dummy')return res.writeHead(401).end();
+      let text='';
+      for await (const chunk of req) text+=chunk;
+      const {method,id}=JSON.parse(text);
+      if(method!=='tools/list')return res.writeHead(400).end();
+      res.setHeader('Content-Type','application/json');
+      res.end(JSON.stringify({jsonrpc:'2.0',id,result:{tools:[{name:'read_page'}]}}));
+    });
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    t.after(()=>server.close());
+    const response=await fetch('http://127.0.0.1:'+server.address().port+'/mcp',{
+      method:'POST',headers:{...config.headers,'Content-Type':'application/json'},
+      body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/list'})
+    });
+    assert.equal((await response.json()).result.tools[0].name,'read_page');
+  });
+}
